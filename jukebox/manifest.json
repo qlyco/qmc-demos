@@ -1,0 +1,10 @@
+{
+  "description": "Plays a song and shows its 4 channels",
+  "files": [
+    "manifest.json",
+    "airship.qsong",
+    "coin.wav",
+    "explosion.wav",
+    "main.lua"
+  ]
+}

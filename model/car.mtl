@@ -1,0 +1,8 @@
+newmtl carTire
+Kd 0.267 0.267 0.267
+newmtl red
+Kd 0.910 0.333 0.325
+newmtl glass
+Kd 0.298 0.376 0.467
+newmtl grey
+Kd 0.945 0.949 0.965

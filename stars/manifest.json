@@ -1,0 +1,7 @@
+{
+  "description": "Fly through the stars",
+  "files": [
+    "manifest.json",
+    "main.lua"
+  ]
+}

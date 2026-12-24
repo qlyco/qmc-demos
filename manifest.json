@@ -1,0 +1,29 @@
+{
+  "packages": {
+    "chart": "Draws a chart in the shell",
+    "clock": "A clock with hands and digits",
+    "fireballs": "Dodge the fireballs",
+    "flight": "Fly through a forest of 3D models",
+    "guess": "A small number guessing game",
+    "inputs": "Shows what the keyboard and mouse send",
+    "jukebox": "Plays a song and shows its 4 channels",
+    "lines": "Lines that bounce around",
+    "mixer": "Mix a color with sliders",
+    "mode7_dungeon": "A 3D dungeon with floors, like Mode 7",
+    "model": "A viewer for 3D models (OBJ files)",
+    "piano": "Play sounds with the keyboard",
+    "plasma": "Animation that only changes the palette",
+    "raycast_dungeon": "A 3D dungeon, drawn pixel by pixel",
+    "robots": "Robots moved by coroutines",
+    "sand": "Falling sand that you draw with the mouse",
+    "sprites": "A small platform level made of sprites",
+    "stars": "Fly through the stars",
+    "swap": "One drawing in different colors",
+    "town": "Walk through a town made of maps",
+    "transform": "Turn, scale and skew a sprite with a matrix",
+    "tree": "Shows a folder and everything in it",
+    "triangle": "The rainbow triangle, in only 28 colors",
+    "typewriter": "Text that types itself",
+    "widgets": "All buttons, switches and sliders of ui.lua"
+  }
+}

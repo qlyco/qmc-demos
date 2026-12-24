@@ -1,0 +1,7 @@
+{
+  "description": "Falling sand that you draw with the mouse",
+  "files": [
+    "manifest.json",
+    "main.lua"
+  ]
+}

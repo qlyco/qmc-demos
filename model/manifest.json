@@ -1,0 +1,16 @@
+{
+  "description": "A viewer for 3D models (OBJ files)",
+  "files": [
+    "manifest.json",
+    "car.mtl",
+    "car.obj",
+    "craft.mtl",
+    "craft.obj",
+    "main.lua",
+    "tree.mtl",
+    "tree.obj"
+  ],
+  "needs": [
+    "qlycoworks.com/qmc-libs/obj"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "description": "Shows what the keyboard and mouse send",
+  "files": [
+    "manifest.json",
+    "main.lua"
+  ]
+}

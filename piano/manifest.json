@@ -1,0 +1,7 @@
+{
+  "description": "Play sounds with the keyboard",
+  "files": [
+    "manifest.json",
+    "main.lua"
+  ]
+}

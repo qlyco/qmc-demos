@@ -1,0 +1,7 @@
+{
+  "description": "Mix a color with sliders",
+  "files": [
+    "manifest.json",
+    "main.lua"
+  ]
+}

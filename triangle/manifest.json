@@ -1,0 +1,7 @@
+{
+  "description": "The rainbow triangle, in only 28 colors",
+  "files": [
+    "manifest.json",
+    "main.lua"
+  ]
+}

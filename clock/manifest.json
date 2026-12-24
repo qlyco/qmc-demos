@@ -1,0 +1,7 @@
+{
+  "description": "A clock with hands and digits",
+  "files": [
+    "manifest.json",
+    "main.lua"
+  ]
+}

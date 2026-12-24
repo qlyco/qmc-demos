@@ -1,0 +1,7 @@
+{
+  "description": "Lines that bounce around",
+  "files": [
+    "manifest.json",
+    "main.lua"
+  ]
+}

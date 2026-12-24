@@ -1,0 +1,8 @@
+{
+  "description": "A 3D dungeon, drawn pixel by pixel",
+  "files": [
+    "manifest.json",
+    "dungeon.qspr",
+    "main.lua"
+  ]
+}

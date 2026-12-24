@@ -1,0 +1,13 @@
+{
+  "description": "Dodge the fireballs",
+  "files": [
+    "manifest.json",
+    "airship.qsong",
+    "dungeon.qspr",
+    "explosion.wav",
+    "fire.qspr",
+    "main.lua",
+    "platformer.qspr",
+    "town.qspr"
+  ]
+}

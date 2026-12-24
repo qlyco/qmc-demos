@@ -1,0 +1,7 @@
+{
+  "description": "Robots moved by coroutines",
+  "files": [
+    "manifest.json",
+    "main.lua"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "description": "Draws a chart in the shell",
+  "files": [
+    "manifest.json",
+    "main.lua"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "description": "Animation that only changes the palette",
+  "files": [
+    "manifest.json",
+    "main.lua"
+  ]
+}

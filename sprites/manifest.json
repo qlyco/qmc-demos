@@ -1,0 +1,10 @@
+{
+  "description": "A small platform level made of sprites",
+  "files": [
+    "manifest.json",
+    "characters.qspr",
+    "coin.wav",
+    "main.lua",
+    "platformer.qspr"
+  ]
+}

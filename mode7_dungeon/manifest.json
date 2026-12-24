@@ -1,0 +1,8 @@
+{
+  "description": "A 3D dungeon with floors, like Mode 7",
+  "files": [
+    "manifest.json",
+    "dungeon.qspr",
+    "main.lua"
+  ]
+}

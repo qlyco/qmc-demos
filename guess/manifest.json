@@ -1,0 +1,7 @@
+{
+  "description": "A small number guessing game",
+  "files": [
+    "manifest.json",
+    "main.lua"
+  ]
+}

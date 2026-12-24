@@ -1,0 +1,21 @@
+{
+  "description": "Fly through a forest of 3D models",
+  "files": [
+    "manifest.json",
+    "autumn.mtl",
+    "autumn.obj",
+    "craft.mtl",
+    "craft.obj",
+    "main.lua",
+    "pine.mtl",
+    "pine.obj",
+    "rock.mtl",
+    "rock.obj",
+    "town.qspr",
+    "tree.mtl",
+    "tree.obj"
+  ],
+  "needs": [
+    "qlycoworks.com/qmc-libs/obj"
+  ]
+}

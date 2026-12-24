@@ -1,0 +1,7 @@
+{
+  "description": "Shows a folder and everything in it",
+  "files": [
+    "manifest.json",
+    "main.lua"
+  ]
+}

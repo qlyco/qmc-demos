@@ -1,0 +1,7 @@
+{
+  "description": "All buttons, switches and sliders of ui.lua",
+  "files": [
+    "manifest.json",
+    "main.lua"
+  ]
+}

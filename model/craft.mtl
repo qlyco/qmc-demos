@@ -1,0 +1,8 @@
+newmtl metal
+Kd 0.843 0.871 0.910
+newmtl metalRed
+Kd 1.000 0.629 0.203
+newmtl dark
+Kd 0.275 0.298 0.341
+newmtl metalDark
+Kd 0.675 0.710 0.774
