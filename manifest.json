@@ -1,0 +1,9 @@
+{
+  "packages": {
+    "2d": "A chicken rolls over an endless field",
+    "3d": "The same chicken with 3D meshes",
+    "hello": "Hello world on an old computer",
+    "mode7": "The same chicken with Mode 7",
+    "sound": "Music with sound effects"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "description": "Hello world on an old computer",
+  "files": [
+    "manifest.json",
+    "main.lua"
+  ]
+}

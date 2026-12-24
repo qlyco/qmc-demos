@@ -1,0 +1,10 @@
+{
+  "description": "The same chicken with Mode 7",
+  "files": [
+    "manifest.json",
+    "chicken.bmp",
+    "grass.bmp",
+    "main.lua",
+    "tree.bmp"
+  ]
+}

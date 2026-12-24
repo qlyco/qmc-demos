@@ -1,0 +1,10 @@
+{
+  "description": "Music with sound effects",
+  "files": [
+    "manifest.json",
+    "airship.qsong",
+    "coin.wav",
+    "explosion.wav",
+    "main.lua"
+  ]
+}

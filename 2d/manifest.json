@@ -1,0 +1,10 @@
+{
+  "description": "A chicken rolls over an endless field",
+  "files": [
+    "manifest.json",
+    "chicken.bmp",
+    "grass.bmp",
+    "main.lua",
+    "tree.bmp"
+  ]
+}

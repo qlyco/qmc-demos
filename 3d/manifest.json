@@ -1,0 +1,13 @@
+{
+  "description": "The same chicken with 3D meshes",
+  "files": [
+    "manifest.json",
+    "chicken.bmp",
+    "grass.bmp",
+    "grass.mtl",
+    "grass.obj",
+    "main.lua",
+    "pine.mtl",
+    "pine.obj"
+  ]
+}
