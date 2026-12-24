@@ -1,9 +1,8 @@
--- Shows: writing every pixel yourself. The whole picture is made in a buffer and drawn as one big sprite.
+-- Shows: writing every pixel yourself. The whole picture is made in a buffer and drawn as one sprite, twice as big.
 -- The walls and monsters are sprites from dungeon.qspr, change them with: paint dungeon.qspr
-local WIDTH = 640
-local HEIGHT = 360
-local COLUMN_WIDTH = 2
-local SAME_COLOR_TWICE = 257
+local WIDTH = 320
+local HEIGHT = 180
+local SCALE = 2
 local TEXTURE_SIZE = 16
 local SHADES_PER_COLOR = 4
 local DARKEST = 3
@@ -169,9 +168,8 @@ local function draw_column(column, texture, texture_column, top, height)
     local row = texture_row // 1 % TEXTURE_SIZE
     local pixel_color = buffer.readu8(texture, texture_start + row)
 
-    -- Two bytes at once are two pixels next to each other.
     if pixel_color ~= TRANSPARENT then
-      buffer.writeu16(frame, position, pixel_color * SAME_COLOR_TWICE)
+      buffer.writeu8(frame, position, pixel_color)
     end
 
     texture_row += texture_step
@@ -184,7 +182,7 @@ local function get_shade(shades, distance, extra_darkness)
 end
 
 local function draw_walls(forward_x, forward_y)
-  for column = 0, WIDTH - 1, COLUMN_WIDTH do
+  for column = 0, WIDTH - 1 do
     local side = (column / WIDTH * 2 - 1) * VIEW_WIDTH
     local wall, distance, place, is_side = find_wall(forward_x - forward_y * side, forward_y + forward_x * side)
     local texture_column = place * TEXTURE_SIZE // 1
@@ -203,10 +201,10 @@ local function draw_monster(monster)
   local hop = math.abs(math.sin(time() * HOP_SPEED)) * HOP_HEIGHT * size
   local top = (HEIGHT + HEIGHT / distance) / 2 - size - hop
   local center = (monster.side / distance / VIEW_WIDTH + 1) / 2 * WIDTH
-  local left = (center - size / 2) // COLUMN_WIDTH * COLUMN_WIDTH
+  local left = (center - size / 2) // 1
   local texture = get_shade(monster.shades, distance, 0)
 
-  for column = math.max(0, left), math.min(WIDTH, left + size) - 1, COLUMN_WIDTH do
+  for column = math.max(0, left), math.min(WIDTH, left + size) - 1 do
     if distance < wall_distances[column] then
       draw_column(column, texture, (column - left) / size * TEXTURE_SIZE // 1, top, size)
     end
@@ -297,6 +295,6 @@ function _draw()
   draw_monsters(forward_x, forward_y)
 
   picture.pixels = buffer.tostring(frame)
-  sprite(picture, 0, 0, 0)
+  sprscale(picture, 0, WIDTH, HEIGHT, SCALE, SCALE)
   text("Arrow keys: walk and turn", 8, 8, TEXT_COLOR)
 end
