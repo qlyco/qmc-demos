@@ -1,5 +1,7 @@
 -- Shows: sprline and sprtransform. The same maze as raycast_dungeon, with a floor, a ceiling and a map that turns.
 -- The walls and monsters are sprites from dungeon.bmp, change them with: paint dungeon.bmp
+chdir(appdir())
+
 local WIDTH = 640
 local HEIGHT = 360
 local HORIZON = HEIGHT / 2

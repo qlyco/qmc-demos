@@ -1,5 +1,7 @@
 -- Shows: writing every pixel yourself. The whole picture is made in a buffer and drawn as one sprite, twice as big.
 -- The walls and monsters are sprites from dungeon.bmp, change them with: paint dungeon.bmp
+chdir(appdir())
+
 local WIDTH = 320
 local HEIGHT = 180
 local SCALE = 2

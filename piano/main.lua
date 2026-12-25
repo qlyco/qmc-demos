@@ -1,5 +1,5 @@
 -- Shows: playsound and stopsound. There are only 4 channels, so a fifth key at the same time is silent.
-local ui = include("ui.lua")
+local ui = include("ui")
 
 local CHANNELS = 4
 local LOUDEST = 127

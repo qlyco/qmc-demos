@@ -1,5 +1,7 @@
 -- Shows: sprtransform. The four numbers a, b, c and d turn, scale and skew a sprite.
-local ui = include("ui.lua")
+chdir(appdir())
+
+local ui = include("ui")
 
 local KNIGHT = 96
 local WALL = 40

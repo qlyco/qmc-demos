@@ -1,4 +1,6 @@
 -- Shows: loadmap, drawmap, gettile and camera. The masks tell what is solid and what is tall.
+chdir(appdir())
+
 local SCREEN_WIDTH = 640
 local SCREEN_HEIGHT = 360
 local TILE_SIZE = 16

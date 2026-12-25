@@ -1,5 +1,5 @@
 -- Shows: real 3D. Loads an OBJ file and draws its triangles with filltriangle.
--- Try: model car.obj
+-- Try: model /usr/bin/model/car.obj
 local obj = include("obj")
 
 local WIDTH = 640
@@ -15,7 +15,7 @@ local FARTHEST = 8
 local TURN_SPEED = 0.01
 local WHEEL_SPEED = 0.2
 
-local path = args[1] or "craft.obj"
+local path = args[1] or appdir() .. "/craft.obj"
 
 local points, triangles = obj.load(path)
 local turn_x, turn_y = -0.5, 0.6

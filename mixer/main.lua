@@ -1,5 +1,5 @@
--- Shows: palette, and buttons and sliders from ui.lua.
-local ui = include("ui.lua")
+-- Shows: palette, and buttons and sliders from ui.
+local ui = include("ui")
 
 local COLOR_COUNT = 32
 local SHADES = 4

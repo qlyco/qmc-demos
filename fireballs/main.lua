@@ -1,4 +1,6 @@
 -- Shows: many sprites at once with sprscale and sprrotate, a floor made with sprline, and fog.
+chdir(appdir())
+
 local WIDTH = 640
 local HEIGHT = 360
 local HORIZON = 120

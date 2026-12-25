@@ -1,4 +1,6 @@
 -- Shows: loadsprites, sprite and playsound. See the pictures with: view platformer.bmp
+chdir(appdir())
+
 local TILE_SIZE = 18
 local PLAYER_SIZE = 24
 local SPEED = 2

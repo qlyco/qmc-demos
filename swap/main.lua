@@ -1,6 +1,6 @@
 -- Shows: palette. The boxes always use color numbers 8 to 11.
 -- The buttons only change what these four numbers look like.
-local ui = include("ui.lua")
+local ui = include("ui")
 
 local FIRST_COLOR = 8
 local BOX_COUNT = 4

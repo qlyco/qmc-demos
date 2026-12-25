@@ -1,5 +1,7 @@
 -- Shows: playsong, songposition and volume. The song is airship.qsong, change it with: tracker airship.qsong
-local ui = include("ui.lua")
+chdir(appdir())
+
+local ui = include("ui")
 
 local CHANNELS = 4
 local ROWS = 32

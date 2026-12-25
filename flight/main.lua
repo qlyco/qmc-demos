@@ -1,4 +1,6 @@
 -- Shows: many 3D models at once, made of triangles with filltriangle. The floor is made with sprline.
+chdir(appdir())
+
 local obj = include("obj")
 
 local WIDTH = 640

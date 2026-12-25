@@ -24,6 +24,6 @@
     "tree": "Shows a folder and everything in it",
     "triangle": "The rainbow triangle, in only 28 colors",
     "typewriter": "Text that types itself",
-    "widgets": "All buttons, switches and sliders of ui.lua"
+    "widgets": "Everything in ui: buttons, lists, menus and more"
   }
 }
