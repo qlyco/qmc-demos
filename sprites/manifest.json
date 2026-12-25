@@ -2,9 +2,9 @@
   "description": "A small platform level made of sprites",
   "files": [
     "manifest.json",
-    "characters.qspr",
+    "characters.bmp",
     "coin.wav",
     "main.lua",
-    "platformer.qspr"
+    "platformer.bmp"
   ]
 }

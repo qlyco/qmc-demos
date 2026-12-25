@@ -51,7 +51,7 @@ local FOG_PATTERN = {
   { 15, 7, 13, 5 },
 }
 
-local tiles = loadsprites("town.qspr")
+local tiles = loadsprites("town.bmp", 16, 16)
 local map = { width = MAP_PIXELS, height = MAP_PIXELS, pixels = "" }
 local fog = {}
 local models = {}

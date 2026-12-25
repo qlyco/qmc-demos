@@ -22,7 +22,7 @@ local PRESETS = {
   { name = "Flip", -60, 0, 0, 60 },
 }
 
-local sprites = loadsprites("dungeon.qspr")
+local sprites = loadsprites("dungeon.bmp", 16, 16)
 local values = { 60, 0, 0, 60 }
 local is_background = false
 

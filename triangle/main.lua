@@ -8,6 +8,7 @@ local STEPS = 6
 local FIRST_COLOR = 4
 local TRANSPARENT = 255
 local SPEED = 0.01
+-- https://en.wikipedia.org/wiki/Ordered_dithering
 local DOTS = {
   { 0, 8, 2, 10 },
   { 12, 4, 14, 6 },
@@ -36,6 +37,7 @@ local function make_colors()
 end
 
 -- How much of a color a pixel has: 1 in its own corner and 0 in the other two.
+-- https://en.wikipedia.org/wiki/Barycentric_coordinate_system
 local function share(x, y, corner_angle)
   return (1 + 2 * (x * math.cos(corner_angle) + y * math.sin(corner_angle)) / RADIUS) / 3
 end

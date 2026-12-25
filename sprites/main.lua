@@ -1,4 +1,4 @@
--- Shows: loadsprites, sprite and playsound. See the pictures with: paint platformer.qspr
+-- Shows: loadsprites, sprite and playsound. See the pictures with: view platformer.bmp
 local TILE_SIZE = 18
 local PLAYER_SIZE = 24
 local SPEED = 2
@@ -40,8 +40,8 @@ local LEVEL = {
   "dddddddddddddddddddddddddddddddddddd",
 }
 
-local tiles = loadsprites("platformer.qspr")
-local characters = loadsprites("characters.qspr")
+local tiles = loadsprites("platformer.bmp", 18, 18)
+local characters = loadsprites("characters.bmp", 24, 24)
 local coin_sound = loadsound("coin.wav")
 local x = 308
 local is_walking = false

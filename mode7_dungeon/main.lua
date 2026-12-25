@@ -1,5 +1,5 @@
 -- Shows: sprline and sprtransform. The same maze as raycast_dungeon, with a floor, a ceiling and a map that turns.
--- The walls and monsters are sprites from dungeon.qspr, change them with: paint dungeon.qspr
+-- The walls and monsters are sprites from dungeon.bmp, change them with: paint dungeon.bmp
 local WIDTH = 640
 local HEIGHT = 360
 local HORIZON = HEIGHT / 2
@@ -113,7 +113,7 @@ local function make_big_sprite(sheet, choose_tile)
 end
 
 local function load_level()
-  local sheet = loadsprites("dungeon.qspr")
+  local sheet = loadsprites("dungeon.bmp", 16, 16)
 
   sheets = make_shades(sheet)
   floors = make_shades(make_big_sprite(sheet, function() return FLOOR_SPRITES[math.random(#FLOOR_SPRITES)] end))
@@ -136,6 +136,7 @@ local function wall_at(map_x, map_y)
 end
 
 -- Goes from one map line to the next until there is a wall.
+-- https://lodev.org/cgtutor/raycasting.html
 local function find_wall(ray_x, ray_y)
   local map_x, map_y = x // 1, y // 1
   local step_x = ray_x < 0 and -1 or 1
@@ -173,6 +174,7 @@ local function get_shade(shades, distance, extra_darkness)
 end
 
 -- Every row of the floor has its own distance. The ceiling is the same, but upside down.
+-- https://lodev.org/cgtutor/raycasting2.html
 local function draw_floor_and_ceiling(forward_x, forward_y)
   for row = 0, HORIZON - 1 do
     local distance = HORIZON / (row + 0.5)

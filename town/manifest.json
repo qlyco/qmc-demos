@@ -2,10 +2,10 @@
   "description": "Walk through a town made of maps",
   "files": [
     "manifest.json",
-    "dungeon.qspr",
+    "dungeon.bmp",
     "main.lua",
     "town.qmap",
-    "town.qspr",
+    "town.bmp",
     "town_things.qmap"
   ]
 }

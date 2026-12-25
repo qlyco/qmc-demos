@@ -68,10 +68,10 @@ local SMOKE = 4
 -- The fire has two colors, 14 outside and 3 inside. The end of the trail is darker.
 local TRAIL_COLORS = { { 14, 3 }, { 10, 14 }, { 5, 10 } }
 
-local tiles = loadsprites("town.qspr")
-local monsters = loadsprites("dungeon.qspr")
-local icons = loadsprites("platformer.qspr")
-local fire = loadsprites("fire.qspr")
+local tiles = loadsprites("town.bmp", 16, 16)
+local monsters = loadsprites("dungeon.bmp", 16, 16)
+local icons = loadsprites("platformer.bmp", 18, 18)
+local fire = loadsprites("fire.bmp", 16, 16)
 local explosion_sound = loadsound("explosion.wav")
 local tune = loadsong("airship.qsong")
 local map = { width = MAP_SIZE, height = MAP_SIZE, pixels = "" }

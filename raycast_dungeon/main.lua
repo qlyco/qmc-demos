@@ -1,5 +1,5 @@
 -- Shows: writing every pixel yourself. The whole picture is made in a buffer and drawn as one sprite, twice as big.
--- The walls and monsters are sprites from dungeon.qspr, change them with: paint dungeon.qspr
+-- The walls and monsters are sprites from dungeon.bmp, change them with: paint dungeon.bmp
 local WIDTH = 320
 local HEIGHT = 180
 local SCALE = 2
@@ -90,7 +90,7 @@ local function make_shades(sheet, number)
 end
 
 local function load_level()
-  local sheet = loadsprites("dungeon.qspr")
+  local sheet = loadsprites("dungeon.bmp", 16, 16)
 
   for letter, number in WALL_SPRITES do
     walls[letter] = make_shades(sheet, number)
@@ -124,6 +124,7 @@ local function wall_at(map_x, map_y)
 end
 
 -- Goes from one map line to the next until there is a wall.
+-- https://lodev.org/cgtutor/raycasting.html
 local function find_wall(ray_x, ray_y)
   local map_x, map_y = x // 1, y // 1
   local step_x = ray_x < 0 and -1 or 1

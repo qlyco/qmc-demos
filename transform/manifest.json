@@ -2,7 +2,7 @@
   "description": "Turn, scale and skew a sprite with a matrix",
   "files": [
     "manifest.json",
-    "dungeon.qspr",
+    "dungeon.bmp",
     "main.lua"
   ]
 }

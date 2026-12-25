@@ -3,11 +3,11 @@
   "files": [
     "manifest.json",
     "airship.qsong",
-    "dungeon.qspr",
+    "dungeon.bmp",
     "explosion.wav",
-    "fire.qspr",
+    "fire.bmp",
     "main.lua",
-    "platformer.qspr",
-    "town.qspr"
+    "platformer.bmp",
+    "town.bmp"
   ]
 }

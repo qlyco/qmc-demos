@@ -51,6 +51,7 @@ local function center_model()
   end
 end
 
+-- https://en.wikipedia.org/wiki/Rotation_matrix
 local function turn_points()
   local cos_x, sin_x = math.cos(turn_x), math.sin(turn_x)
   local cos_y, sin_y = math.cos(turn_y), math.sin(turn_y)

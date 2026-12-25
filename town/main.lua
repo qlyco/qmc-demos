@@ -20,8 +20,8 @@ local TREE_COLOR = 17
 local PLAYER_COLOR = 6
 local TEXT_COLOR = 3
 
-local tiles = loadsprites("town.qspr")
-local people = loadsprites("dungeon.qspr")
+local tiles = loadsprites("town.bmp", 16, 16)
+local people = loadsprites("dungeon.bmp", 16, 16)
 local ground = loadmap("town.qmap")
 local things = loadmap("town_things.qmap")
 
