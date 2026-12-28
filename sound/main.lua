@@ -13,19 +13,25 @@ local LIT_COLOR = 14
 
 local song = loadsong("airship.qsong")
 
--- The files are played as they are, and the built-in sounds need a note. 0 is middle C.
+local function load_wave(name)
+  local wave = loadsound(name)
+
+  wave.decay = 0.3
+  wave.sustain = 0
+
+  return wave
+end
+
+-- Each effect has its own channel. The waves need a note, and 0 is middle C.
 local EFFECTS = {
-  { label = "Z  coin.wav", button = 4, sound = loadsound("coin.wav") },
-  { label = "X  explosion.wav", button = 5, sound = loadsound("explosion.wav") },
-  { label = "C  built-in snare", button = 6, sound = loadsound("snare") },
-  { label = "V  built-in square wave", button = 7, sound = loadsound("square"), note = 12 },
+  { label = "Z  square wave", button = 4, sound = load_wave("square"), note = 12 },
+  { label = "X  triangle wave", button = 5, sound = load_wave("triangle"), note = 12 },
+  { label = "C  noise", button = 6, sound = load_wave("noise"), note = 12 },
+  { label = "V  explosion.wav", button = 7, sound = loadsound("explosion.wav") },
 }
 
 local master_volume = 1
 local lit_frames = {}
-
-EFFECTS[4].sound.decay = 0.3
-EFFECTS[4].sound.sustain = 0
 
 function _init()
   playsong(song)
@@ -47,7 +53,7 @@ function _update()
     lit_frames[i] = math.max((lit_frames[i] or 0) - 1, 0)
 
     if btnp(effect.button) then
-      playsound(effect.sound, 3, effect.note)
+      playsound(effect.sound, i - 1, effect.note)
       lit_frames[i] = LIGHT_FRAMES
     end
   end

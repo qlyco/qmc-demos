@@ -58,11 +58,13 @@ local function draw_ball(center_x, center_y)
 end
 
 function _draw()
+  local ground_y = math.floor(y)
+
   camera2d(x - SCREEN_WIDTH / 2, y - SCREEN_HEIGHT / 2)
   drawspr(grass, 0, 0, 0, 0, 1, 1, 0, 0, true)
 
   -- What is lower on the screen covers what is behind it.
-  draw_trees(y - SCREEN_HEIGHT / 2, y)
+  draw_trees(y - SCREEN_HEIGHT / 2, ground_y)
   draw_ball(x, y - BALL_RADIUS)
-  draw_trees(y + 1, y + SCREEN_HEIGHT / 2 + tree.height)
+  draw_trees(ground_y + 1, y + SCREEN_HEIGHT / 2 + tree.height)
 end
