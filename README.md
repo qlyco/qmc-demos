@@ -15,4 +15,4 @@ After a change, run `pkg pack` on the package and then on this folder. qmc downl
 ## Credits
 
 The graphics and the `.wav` sounds are by [Kenney](https://kenney.nl) (CC0).
-`airship.qsong` is "Airship" by Aureolus_Omicron, from [15 Melodic RPG Chiptunes](https://opengameart.org/content/15-melodic-rpg-chiptunes) (CC0), remade for 4 channels.
+`airship.mod` is "Airship" by Aureolus_Omicron, from [15 Melodic RPG Chiptunes](https://opengameart.org/content/15-melodic-rpg-chiptunes) (CC0), remade for 4 channels.

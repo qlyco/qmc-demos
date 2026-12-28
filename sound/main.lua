@@ -1,4 +1,4 @@
--- Music with sound effects. Change the song with: tracker airship.qsong
+-- Music with sound effects. Change the song with: tracker airship.mod
 chdir(appdir())
 
 local LEFT, TOP = 40, 88
@@ -11,7 +11,7 @@ local TEXT_COLOR = 3
 local QUIET_COLOR = 2
 local LIT_COLOR = 14
 
-local song = loadsong("airship.qsong")
+local song = loadsong("airship.mod")
 
 local function load_wave(name)
   local wave = loadsound(name)
@@ -64,7 +64,7 @@ function _draw()
   local position = pattern and string.format("Pattern %d of %d, row %d", pattern, #song.order, row) or "Stopped"
 
   clear(BACKGROUND_COLOR)
-  text("airship.qsong", LEFT, 24, TEXT_COLOR, 2)
+  text("airship.mod", LEFT, 24, TEXT_COLOR, 2)
   text(position, LEFT, 56, QUIET_COLOR)
 
   for i, effect in EFFECTS do

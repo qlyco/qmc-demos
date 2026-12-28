@@ -2,7 +2,7 @@
   "description": "Music with sound effects",
   "files": [
     "manifest.json",
-    "airship.qsong",
+    "airship.mod",
     "explosion.wav",
     "main.lua"
   ]
