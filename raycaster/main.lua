@@ -1,6 +1,7 @@
 -- A castle between hills. Every column of the screen follows one ray over the map.
 -- Rays: https://lodev.org/cgtutor/raycasting.html
 -- Walls with different heights: https://www.permadi.com/1996/05/ray-casting-tutorial-14/
+-- Looking up and down: https://lodev.org/cgtutor/raycasting4.html
 -- Hills: https://github.com/s-macke/VoxelSpace
 local WIDTH, HEIGHT = 320, 240
 local COLUMN_WIDTH = 2
@@ -9,6 +10,8 @@ local FARTHEST = 30
 
 local WALK_SPEED = 0.06
 local TURN_SPEED = 0.035
+local LOOK_SPEED = 4
+local HIGHEST_LOOK, LOWEST_LOOK = 220, 20
 local EYE_HEIGHT = 0.6
 local STEP_HEIGHT = 0.35
 local PLAYER_RADIUS = 0.2
@@ -50,6 +53,7 @@ local FRONT_COLOR, SIDE_COLOR = 1, 2
 local heights, colors = {}, {}
 local x, y, angle = 25.5, 31.5, -1.9
 local feet, eye = 0, EYE_HEIGHT
+local horizon = HEIGHT / 2
 
 local function read_castle(cell_x, cell_y)
   local row = CASTLE[cell_y - CASTLE_Y + 1]
@@ -104,14 +108,19 @@ local function find_ground(ground_x, ground_y)
   return HEIGHTS[cell] or heights[find_point(ground_x, ground_y)]
 end
 
-local function can_stand(new_x, new_y)
-  for side_x = -PLAYER_RADIUS, PLAYER_RADIUS, PLAYER_RADIUS * 2 do
-    for side_y = -PLAYER_RADIUS, PLAYER_RADIUS, PLAYER_RADIUS * 2 do
-      if find_ground(new_x + side_x, new_y + side_y) > feet + STEP_HEIGHT then return false end
-    end
-  end
+-- The player falls only when no corner is on the edge anymore.
+local function find_highest_ground(new_x, new_y)
+  local left, right = new_x - PLAYER_RADIUS, new_x + PLAYER_RADIUS
+  local top, bottom = new_y - PLAYER_RADIUS, new_y + PLAYER_RADIUS
 
-  return true
+  return math.max(
+    find_ground(left, top), find_ground(right, top),
+    find_ground(left, bottom), find_ground(right, bottom)
+  )
+end
+
+local function can_stand(new_x, new_y)
+  return find_highest_ground(new_x, new_y) <= feet + STEP_HEIGHT
 end
 
 local function walk(distance)
@@ -127,13 +136,15 @@ function _update()
   if btn(1) then angle += TURN_SPEED end
   if btn(2) then walk(WALK_SPEED) end
   if btn(3) then walk(-WALK_SPEED) end
+  if btn(4) then horizon = math.min(horizon + LOOK_SPEED, HIGHEST_LOOK) end
+  if btn(5) then horizon = math.max(horizon - LOOK_SPEED, LOWEST_LOOK) end
 
-  feet = find_ground(x, y)
+  feet = find_highest_ground(x, y)
   eye += (feet + EYE_HEIGHT - eye) * EASE
 end
 
 local function project(height, distance)
-  return math.clamp(math.floor(HEIGHT / 2 - (height - eye) * HEIGHT / distance), 0, HEIGHT)
+  return math.clamp(math.floor(horizon - (height - eye) * HEIGHT / distance), 0, HEIGHT)
 end
 
 local function draw_column(screen_x, ray_x, ray_y)
