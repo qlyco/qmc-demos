@@ -1,0 +1,7 @@
+{
+  "description": "A castle between hills, with rays",
+  "files": [
+    "manifest.json",
+    "main.lua"
+  ]
+}

@@ -1,0 +1,220 @@
+-- A castle between hills. Every column of the screen follows one ray over the map.
+-- Rays: https://lodev.org/cgtutor/raycasting.html
+-- Walls with different heights: https://www.permadi.com/1996/05/ray-casting-tutorial-14/
+-- Hills: https://github.com/s-macke/VoxelSpace
+local WIDTH, HEIGHT = 320, 240
+local COLUMN_WIDTH = 2
+local FIELD_OF_VIEW = 0.66
+local FARTHEST = 30
+
+local WALK_SPEED = 0.06
+local TURN_SPEED = 0.035
+local EYE_HEIGHT = 0.6
+local STEP_HEIGHT = 0.35
+local PLAYER_RADIUS = 0.2
+local EASE = 0.2
+
+local WORLD_SIZE = 48
+local POINTS_PER_CELL = 8
+local MAP_SIZE = WORLD_SIZE * POINTS_PER_CELL
+local WATER_HEIGHT = -0.8
+local BEACH_HEIGHT = -0.65
+local MOUNTAIN_HEIGHT = 1.2
+
+local CASTLE_X, CASTLE_Y = 20, 20
+local CASTLE_HILLINESS = 0.4
+local GATE = "G"
+local GATE_BOTTOM, GATE_TOP = 0.9, 1.5
+-- 1 to 4 are stairs, W is a wall, T is a tower and K is the keep.
+local HEIGHTS = { ["1"] = 0.3, ["2"] = 0.6, ["3"] = 0.9, ["4"] = 1.2, W = 1.5, T = 2.6, K = 3.4 }
+local CASTLE = {
+  "TWWWWWT",
+  "W1234WW",
+  "W.....W",
+  "W.KK..W",
+  "W.KK..W",
+  "W.....W",
+  "TWWGWWW",
+}
+
+local SKY_COLOR = 27
+local WATER_COLOR = 25
+local SAND_COLOR = 14
+local GRASS_COLOR = 16
+local ROCK_COLOR = 0
+local STAIR_COLOR = 3
+local ROOF_COLOR = 5
+local CEILING_COLOR = 0
+local FRONT_COLOR, SIDE_COLOR = 1, 2
+
+local heights, colors = {}, {}
+local x, y, angle = 25.5, 31.5, -1.9
+local feet, eye = 0, EYE_HEIGHT
+
+local function read_castle(cell_x, cell_y)
+  local row = CASTLE[cell_y - CASTLE_Y + 1]
+  local column = cell_x - CASTLE_X + 1
+
+  return row and row:sub(column, column)
+end
+
+local function find_point(ground_x, ground_y)
+  local point_x = math.floor(ground_x * POINTS_PER_CELL) % MAP_SIZE
+  local point_y = math.floor(ground_y * POINTS_PER_CELL) % MAP_SIZE
+
+  return point_y * MAP_SIZE + point_x
+end
+
+local function create_height(ground_x, ground_y)
+  local center_x, center_y = CASTLE_X + #CASTLE[1] / 2, CASTLE_Y + #CASTLE / 2
+  local distance = math.sqrt((ground_x - center_x) ^ 2 + (ground_y - center_y) ^ 2)
+  local hilliness = math.clamp((distance - 5) / 8, CASTLE_HILLINESS, 1)
+  local height = math.noise(ground_x / 7, ground_y / 7) * 4 + math.noise(ground_x / 2, ground_y / 2, 5) * 0.6
+
+  return math.max(height * hilliness, WATER_HEIGHT)
+end
+
+local function create_color(height, slope)
+  local shade = math.clamp(math.floor(1.5 + slope + math.random()), 0, 3)
+
+  if height == WATER_HEIGHT then return WATER_COLOR end
+  if height < BEACH_HEIGHT then return SAND_COLOR end
+  if height < MOUNTAIN_HEIGHT then return GRASS_COLOR + shade end
+
+  return ROCK_COLOR + shade
+end
+
+function _init()
+  for ground_x = 0, WORLD_SIZE - 1 / POINTS_PER_CELL, 1 / POINTS_PER_CELL do
+    for ground_y = 0, WORLD_SIZE - 1 / POINTS_PER_CELL, 1 / POINTS_PER_CELL do
+      local height = create_height(ground_x, ground_y)
+      local slope = (height - create_height(ground_x - 0.2, ground_y)) * 8
+      local point = find_point(ground_x, ground_y)
+
+      heights[point], colors[point] = height, create_color(height, slope)
+    end
+  end
+end
+
+local function find_ground(ground_x, ground_y)
+  local cell = read_castle(math.floor(ground_x), math.floor(ground_y))
+
+  if cell == GATE and feet + STEP_HEIGHT > GATE_TOP then return GATE_TOP end
+
+  return HEIGHTS[cell] or heights[find_point(ground_x, ground_y)]
+end
+
+local function can_stand(new_x, new_y)
+  for side_x = -PLAYER_RADIUS, PLAYER_RADIUS, PLAYER_RADIUS * 2 do
+    for side_y = -PLAYER_RADIUS, PLAYER_RADIUS, PLAYER_RADIUS * 2 do
+      if find_ground(new_x + side_x, new_y + side_y) > feet + STEP_HEIGHT then return false end
+    end
+  end
+
+  return true
+end
+
+local function walk(distance)
+  local new_x, new_y = x + math.cos(angle) * distance, y + math.sin(angle) * distance
+
+  if can_stand(new_x, y) then x = new_x end
+  if can_stand(x, new_y) then y = new_y end
+end
+
+function _update()
+  if keyp("escape") then exit() end
+  if btn(0) then angle -= TURN_SPEED end
+  if btn(1) then angle += TURN_SPEED end
+  if btn(2) then walk(WALK_SPEED) end
+  if btn(3) then walk(-WALK_SPEED) end
+
+  feet = find_ground(x, y)
+  eye += (feet + EYE_HEIGHT - eye) * EASE
+end
+
+local function project(height, distance)
+  return math.clamp(math.floor(HEIGHT / 2 - (height - eye) * HEIGHT / distance), 0, HEIGHT)
+end
+
+local function draw_column(screen_x, ray_x, ray_y)
+  local cell_x, cell_y = math.floor(x), math.floor(y)
+  local step_x, step_y = math.sign(ray_x), math.sign(ray_y)
+  local delta_x, delta_y = math.abs(1 / ray_x), math.abs(1 / ray_y)
+  local next_x = (ray_x < 0 and x - cell_x or cell_x + 1 - x) * delta_x
+  local next_y = (ray_y < 0 and y - cell_y or cell_y + 1 - y) * delta_y
+  local near, wall_color = 0.01, SIDE_COLOR
+  local ground_distance = 0.1
+
+  -- Near things come first. Everything below this row is already drawn.
+  local bottom = HEIGHT
+  local hanging = {}
+
+  local function draw_up_to(top, color)
+    if top < bottom then
+      fillrect(screen_x, top, COLUMN_WIDTH, bottom - top, color)
+      bottom = top
+    end
+  end
+
+  local function hang(top, low, color)
+    if top < math.min(low, bottom) then
+      table.insert(hanging, { top = top, height = math.min(low, bottom) - top, color = color })
+    end
+  end
+
+  while bottom > 0 and near < FARTHEST do
+    local cell = read_castle(cell_x, cell_y)
+    local height = HEIGHTS[cell]
+    local far = math.min(next_x, next_y)
+
+    if cell == GATE then
+      hang(project(GATE_TOP, near), project(GATE_BOTTOM, near), wall_color)
+      hang(project(GATE_BOTTOM, near), project(GATE_BOTTOM, far), CEILING_COLOR)
+      hang(project(GATE_TOP, far), project(GATE_TOP, near), ROOF_COLOR)
+    end
+
+    if height then
+      draw_up_to(project(height, near), wall_color)
+
+      if height < eye then draw_up_to(project(height, far), height < HEIGHTS.W and STAIR_COLOR or ROOF_COLOR) end
+
+      ground_distance = far
+    end
+
+    while ground_distance < far do
+      local point = find_point(x + ray_x * ground_distance, y + ray_y * ground_distance)
+
+      draw_up_to(project(heights[point], ground_distance), colors[point])
+      ground_distance += math.max(ground_distance * 0.03, 0.06)
+    end
+
+    near = far
+
+    if next_x < next_y then
+      next_x += delta_x
+      cell_x += step_x
+      wall_color = SIDE_COLOR
+    else
+      next_y += delta_y
+      cell_y += step_y
+      wall_color = FRONT_COLOR
+    end
+  end
+
+  -- What hangs over a hole comes last, the far parts first.
+  for i = #hanging, 1, -1 do
+    fillrect(screen_x, hanging[i].top, COLUMN_WIDTH, hanging[i].height, hanging[i].color)
+  end
+end
+
+function _draw()
+  local forward_x, forward_y = math.cos(angle), math.sin(angle)
+
+  clear(SKY_COLOR)
+
+  for screen_x = 0, WIDTH - 1, COLUMN_WIDTH do
+    local side = (screen_x / WIDTH * 2 - 1) * FIELD_OF_VIEW
+
+    draw_column(screen_x, forward_x - forward_y * side, forward_y + forward_x * side)
+  end
+end
