@@ -20,6 +20,7 @@ local EASE = 0.2
 local WORLD_SIZE = 48
 local POINTS_PER_CELL = 8
 local MAP_SIZE = WORLD_SIZE * POINTS_PER_CELL
+local FADE_SIZE = 8
 local WATER_HEIGHT = -0.8
 local BEACH_HEIGHT = -0.65
 local MOUNTAIN_HEIGHT = 1.2
@@ -56,8 +57,8 @@ local feet, eye = 0, EYE_HEIGHT
 local horizon = HEIGHT / 2
 
 local function read_castle(cell_x, cell_y)
-  local row = CASTLE[cell_y - CASTLE_Y + 1]
-  local column = cell_x - CASTLE_X + 1
+  local row = CASTLE[cell_y % WORLD_SIZE - CASTLE_Y + 1]
+  local column = cell_x % WORLD_SIZE - CASTLE_X + 1
 
   return row and row:sub(column, column)
 end
@@ -69,13 +70,29 @@ local function find_point(ground_x, ground_y)
   return point_y * MAP_SIZE + point_x
 end
 
+local function create_hill(ground_x, ground_y)
+  return math.noise(ground_x / 7, ground_y / 7) * 4 + math.noise(ground_x / 2, ground_y / 2, 5) * 0.6
+end
+
+-- The end of the world fades into its start, so that it repeats without an edge.
+local function create_seamless_hill(ground_x, ground_y)
+  local fade_x = math.max(0, ground_x - WORLD_SIZE + FADE_SIZE) / FADE_SIZE
+  local fade_y = math.max(0, ground_y - WORLD_SIZE + FADE_SIZE) / FADE_SIZE
+  local before_x, before_y = ground_x - WORLD_SIZE, ground_y - WORLD_SIZE
+
+  return math.lerp(
+    math.lerp(create_hill(ground_x, ground_y), create_hill(before_x, ground_y), fade_x),
+    math.lerp(create_hill(ground_x, before_y), create_hill(before_x, before_y), fade_x),
+    fade_y
+  )
+end
+
 local function create_height(ground_x, ground_y)
   local center_x, center_y = CASTLE_X + #CASTLE[1] / 2, CASTLE_Y + #CASTLE / 2
   local distance = math.sqrt((ground_x - center_x) ^ 2 + (ground_y - center_y) ^ 2)
   local hilliness = math.clamp((distance - 5) / 8, CASTLE_HILLINESS, 1)
-  local height = math.noise(ground_x / 7, ground_y / 7) * 4 + math.noise(ground_x / 2, ground_y / 2, 5) * 0.6
 
-  return math.max(height * hilliness, WATER_HEIGHT)
+  return math.max(create_seamless_hill(ground_x, ground_y) * hilliness, WATER_HEIGHT)
 end
 
 local function create_color(height, slope)
