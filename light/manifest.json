@@ -1,0 +1,7 @@
+{
+  "description": "A lamp between turning boxes",
+  "files": [
+    "manifest.json",
+    "main.lua"
+  ]
+}

@@ -8,6 +8,7 @@ Small programs to learn [qmc](https://github.com/qlyco/qmc). In qmc, `pkg instal
 | `2d` | A chicken rolls over an endless field, with sprites |
 | `mode7` | The same place, with ground and billboards like on the SNES |
 | `3d` | The same place, with meshes |
+| `light` | A lamp lights turning boxes, each one from its own side |
 | `raycaster` | A castle between hills, with one ray per column |
 | `sound` | Music and sound effects |
 
