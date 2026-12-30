@@ -2,8 +2,8 @@
   "description": "The same chicken with 3D meshes",
   "files": [
     "manifest.json",
-    "chicken.bmp",
-    "grass.bmp",
+    "chicken.png",
+    "grass.png",
     "grass.mtl",
     "grass.obj",
     "main.lua",

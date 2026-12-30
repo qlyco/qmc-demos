@@ -11,9 +11,9 @@ local WOBBLE = 0.4
 local BALL_COLOR = 23
 local SHINE_COLOR = 3
 
-local grass = loadspr("grass.bmp")
-local tree = loadspr("tree.bmp")
-local chicken = loadspr("chicken.bmp")
+local grass = loadspr("grass.png")
+local tree = loadspr("tree.png")
+local chicken = loadspr("chicken.png")
 
 local x, y = TREE_DISTANCE / 2, TREE_DISTANCE / 2
 local speed_x, speed_y = 0, 0

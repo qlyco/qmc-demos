@@ -2,9 +2,9 @@
   "description": "The same chicken with Mode 7",
   "files": [
     "manifest.json",
-    "chicken.bmp",
-    "grass.bmp",
+    "chicken.png",
+    "grass.png",
     "main.lua",
-    "tree.bmp"
+    "tree.png"
   ]
 }

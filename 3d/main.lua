@@ -22,7 +22,7 @@ local SHINE_COLOR = 3
 
 local grass = loadmesh("grass.obj")
 local tree = loadmesh("pine.obj")
-local chicken = loadspr("chicken.bmp")
+local chicken = loadspr("chicken.png")
 
 local x, z = TREE_DISTANCE / 2, TREE_DISTANCE / 2
 local angle = 0

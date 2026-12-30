@@ -2,9 +2,9 @@
   "description": "A chicken rolls over an endless field",
   "files": [
     "manifest.json",
-    "chicken.bmp",
-    "grass.bmp",
+    "chicken.png",
+    "grass.png",
     "main.lua",
-    "tree.bmp"
+    "tree.png"
   ]
 }
