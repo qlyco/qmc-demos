@@ -5,19 +5,22 @@
 -- Looking up and down: https://lodev.org/cgtutor/raycasting4.html
 -- Hills: https://github.com/s-macke/VoxelSpace
 local WIDTH, HEIGHT = 320, 240
-local COLUMN_WIDTH = 2
+local COLUMN_WIDTH = 4
 local FIELD_OF_VIEW = 0.66
 local FARTHEST = 30
 local STEP_GROWTH, SMALLEST_STEP = 0.045, 0.1
 
-local WALK_SPEED = 0.06
-local TURN_SPEED = 0.035
-local LOOK_SPEED = 4
+-- For each second.
+local WALK_SPEED = 3.6
+local TURN_SPEED = 2.1
+local LOOK_SPEED = 240
+local EASE_SPEED = 13
+local LONGEST_UPDATE = 0.1
+
 local HIGHEST_LOOK, LOWEST_LOOK = 220, 20
 local EYE_HEIGHT = 0.6
 local STEP_HEIGHT = 0.35
 local PLAYER_RADIUS = 0.2
-local EASE = 0.2
 
 local WORLD_SIZE = 48
 local POINTS_PER_CELL = 8
@@ -58,6 +61,7 @@ local heights, colors = {}, {}
 local x, y, angle = 25.5, 31.5, -1.9
 local feet, eye = 0, EYE_HEIGHT
 local horizon = HEIGHT / 2
+local last_time = 0
 
 local function read_castle(cell_x, cell_y)
   local row = castle[cell_y % WORLD_SIZE - CASTLE_Y + 1]
@@ -158,15 +162,22 @@ end
 
 function _update()
   if keyp("escape") then exit() end
-  if btn(0) then angle -= TURN_SPEED end
-  if btn(1) then angle += TURN_SPEED end
-  if btn(2) then walk(WALK_SPEED) end
-  if btn(3) then walk(-WALK_SPEED) end
-  if btn(4) then horizon = math.min(horizon + LOOK_SPEED, HIGHEST_LOOK) end
-  if btn(5) then horizon = math.max(horizon - LOOK_SPEED, LOWEST_LOOK) end
+
+  -- The same speed on slow computers and phones.
+  local now = time()
+  local seconds = math.min(now - last_time, LONGEST_UPDATE)
+
+  last_time = now
+
+  if btn(0) then angle -= TURN_SPEED * seconds end
+  if btn(1) then angle += TURN_SPEED * seconds end
+  if btn(2) then walk(WALK_SPEED * seconds) end
+  if btn(3) then walk(-WALK_SPEED * seconds) end
+  if btn(4) then horizon = math.min(horizon + LOOK_SPEED * seconds, HIGHEST_LOOK) end
+  if btn(5) then horizon = math.max(horizon - LOOK_SPEED * seconds, LOWEST_LOOK) end
 
   feet = find_highest_ground(x, y)
-  eye += (feet + EYE_HEIGHT - eye) * EASE
+  eye += (feet + EYE_HEIGHT - eye) * (1 - math.exp(-EASE_SPEED * seconds))
 end
 
 local function project(height, distance)
@@ -182,24 +193,33 @@ local function draw_up_to(screen_x, top, bottom, color)
   return top
 end
 
+-- Neighbors with the same color are drawn together.
 local function draw_ground(screen_x, ray_x, ray_y, distance, far, bottom)
   local start_x, start_y = x, y
   local eye_height, middle = eye, horizon
+  local top, color = bottom, nil
 
   while distance < far do
     local point_x = (start_x + ray_x * distance) * POINTS_PER_CELL // 1 % MAP_SIZE
     local point_y = (start_y + ray_y * distance) * POINTS_PER_CELL // 1 % MAP_SIZE
     local point = point_y * MAP_SIZE + point_x
-    local top = middle - (heights[point] - eye_height) * HEIGHT / distance
+    local new_top = middle - (heights[point] - eye_height) * HEIGHT / distance
 
-    if top < bottom then
-      bottom = draw_up_to(screen_x, math.max(top // 1, 0), bottom, colors[point])
+    if new_top < top then
+      local new_color = colors[point]
+
+      if new_color ~= color then
+        bottom = draw_up_to(screen_x, top, bottom, color)
+        color = new_color
+      end
+
+      top = math.max(new_top // 1, 0)
     end
 
     distance += math.max(distance * STEP_GROWTH, SMALLEST_STEP)
   end
 
-  return distance, bottom
+  return distance, draw_up_to(screen_x, top, bottom, color)
 end
 
 local function draw_column(screen_x, ray_x, ray_y)
