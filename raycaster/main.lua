@@ -1,3 +1,4 @@
+--!optimize 2
 -- A castle between hills. Every column of the screen follows one ray over the map.
 -- Rays: https://lodev.org/cgtutor/raycasting.html
 -- Walls with different heights: https://www.permadi.com/1996/05/ray-casting-tutorial-14/
@@ -7,6 +8,7 @@ local WIDTH, HEIGHT = 320, 240
 local COLUMN_WIDTH = 2
 local FIELD_OF_VIEW = 0.66
 local FARTHEST = 30
+local STEP_GROWTH, SMALLEST_STEP = 0.045, 0.1
 
 local WALK_SPEED = 0.06
 local TURN_SPEED = 0.035
@@ -51,16 +53,16 @@ local ROOF_COLOR = 5
 local CEILING_COLOR = 0
 local FRONT_COLOR, SIDE_COLOR = 1, 2
 
+local castle = {}
 local heights, colors = {}, {}
 local x, y, angle = 25.5, 31.5, -1.9
 local feet, eye = 0, EYE_HEIGHT
 local horizon = HEIGHT / 2
 
 local function read_castle(cell_x, cell_y)
-  local row = CASTLE[cell_y % WORLD_SIZE - CASTLE_Y + 1]
-  local column = cell_x % WORLD_SIZE - CASTLE_X + 1
+  local row = castle[cell_y % WORLD_SIZE - CASTLE_Y + 1]
 
-  return row and row:sub(column, column)
+  return row and row[cell_x % WORLD_SIZE - CASTLE_X + 1]
 end
 
 local function find_point(ground_x, ground_y)
@@ -78,6 +80,9 @@ end
 local function create_seamless_hill(ground_x, ground_y)
   local fade_x = math.max(0, ground_x - WORLD_SIZE + FADE_SIZE) / FADE_SIZE
   local fade_y = math.max(0, ground_y - WORLD_SIZE + FADE_SIZE) / FADE_SIZE
+
+  if fade_x == 0 and fade_y == 0 then return create_hill(ground_x, ground_y) end
+
   local before_x, before_y = ground_x - WORLD_SIZE, ground_y - WORLD_SIZE
 
   return math.lerp(
@@ -106,6 +111,10 @@ local function create_color(height, slope)
 end
 
 function _init()
+  for i, row in CASTLE do
+    castle[i] = string.split(row, "")
+  end
+
   for ground_x = 0, WORLD_SIZE - 1 / POINTS_PER_CELL, 1 / POINTS_PER_CELL do
     for ground_y = 0, WORLD_SIZE - 1 / POINTS_PER_CELL, 1 / POINTS_PER_CELL do
       local height = create_height(ground_x, ground_y)
@@ -164,6 +173,35 @@ local function project(height, distance)
   return math.clamp(math.floor(horizon - (height - eye) * HEIGHT / distance), 0, HEIGHT)
 end
 
+-- Near things come first. Everything below the bottom is already drawn.
+local function draw_up_to(screen_x, top, bottom, color)
+  if top >= bottom then return bottom end
+
+  fillrect(screen_x, top, COLUMN_WIDTH, bottom - top, color)
+
+  return top
+end
+
+local function draw_ground(screen_x, ray_x, ray_y, distance, far, bottom)
+  local start_x, start_y = x, y
+  local eye_height, middle = eye, horizon
+
+  while distance < far do
+    local point_x = (start_x + ray_x * distance) * POINTS_PER_CELL // 1 % MAP_SIZE
+    local point_y = (start_y + ray_y * distance) * POINTS_PER_CELL // 1 % MAP_SIZE
+    local point = point_y * MAP_SIZE + point_x
+    local top = middle - (heights[point] - eye_height) * HEIGHT / distance
+
+    if top < bottom then
+      bottom = draw_up_to(screen_x, math.max(top // 1, 0), bottom, colors[point])
+    end
+
+    distance += math.max(distance * STEP_GROWTH, SMALLEST_STEP)
+  end
+
+  return distance, bottom
+end
+
 local function draw_column(screen_x, ray_x, ray_y)
   local cell_x, cell_y = math.floor(x), math.floor(y)
   local step_x, step_y = math.sign(ray_x), math.sign(ray_y)
@@ -172,17 +210,8 @@ local function draw_column(screen_x, ray_x, ray_y)
   local next_y = (ray_y < 0 and y - cell_y or cell_y + 1 - y) * delta_y
   local near, wall_color = 0.01, SIDE_COLOR
   local ground_distance = 0.1
-
-  -- Near things come first. Everything below this row is already drawn.
   local bottom = HEIGHT
   local hanging = {}
-
-  local function draw_up_to(top, color)
-    if top < bottom then
-      fillrect(screen_x, top, COLUMN_WIDTH, bottom - top, color)
-      bottom = top
-    end
-  end
 
   local function hang(top, low, color)
     if top < math.min(low, bottom) then
@@ -195,6 +224,10 @@ local function draw_column(screen_x, ray_x, ray_y)
     local height = HEIGHTS[cell]
     local far = math.min(next_x, next_y)
 
+    if height or cell == GATE then
+      ground_distance, bottom = draw_ground(screen_x, ray_x, ray_y, ground_distance, near, bottom)
+    end
+
     if cell == GATE then
       hang(project(GATE_TOP, near), project(GATE_BOTTOM, near), wall_color)
       hang(project(GATE_BOTTOM, near), project(GATE_BOTTOM, far), CEILING_COLOR)
@@ -202,18 +235,15 @@ local function draw_column(screen_x, ray_x, ray_y)
     end
 
     if height then
-      draw_up_to(project(height, near), wall_color)
+      bottom = draw_up_to(screen_x, project(height, near), bottom, wall_color)
 
-      if height < eye then draw_up_to(project(height, far), height < HEIGHTS.W and STAIR_COLOR or ROOF_COLOR) end
+      if height < eye then
+        local top_color = height < HEIGHTS.W and STAIR_COLOR or ROOF_COLOR
+
+        bottom = draw_up_to(screen_x, project(height, far), bottom, top_color)
+      end
 
       ground_distance = far
-    end
-
-    while ground_distance < far do
-      local point = find_point(x + ray_x * ground_distance, y + ray_y * ground_distance)
-
-      draw_up_to(project(heights[point], ground_distance), colors[point])
-      ground_distance += math.max(ground_distance * 0.03, 0.06)
     end
 
     near = far
@@ -228,6 +258,8 @@ local function draw_column(screen_x, ray_x, ray_y)
       wall_color = FRONT_COLOR
     end
   end
+
+  draw_ground(screen_x, ray_x, ray_y, ground_distance, near, bottom)
 
   -- What hangs over a hole comes last, the far parts first.
   for i = #hanging, 1, -1 do
